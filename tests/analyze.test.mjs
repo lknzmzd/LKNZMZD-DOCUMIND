@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { analyze } from "../src/analyze.mjs";
+test("German payment",()=>assert.equal((()=>analyze("Bitte zahlen Sie bis zum 31.12.2026.").dates[0].kind==="Possible deadline"&&analyze("Bitte zahlen Sie bis zum 31.12.2026.").actions.length===1)(),true));
+test("English ISO",()=>assert.equal((()=>analyze("Reply no later than 2027-01-05.").dates[0].iso==="2027-01-05")(),true));
+test("Ordinary date",()=>assert.equal((()=>analyze("Issued 2026-12-17").dates[0].kind.startsWith("Date reference"))(),true));
+test("Invalid date",()=>assert.equal((()=>analyze("Due 31.02.2027").dates.length===0)(),true));
+test("Leap year",()=>assert.equal((()=>analyze("Due 29.02.2028").dates.length===1)(),true));
+test("Ambiguous",()=>assert.equal((()=>analyze("Pay by 03/04/2027","MDY").dates[0].iso==="2027-03-04"&&analyze("Pay by 03/04/2027","MDY").review.length===1)(),true));
+test("Multiple dates",()=>assert.equal((()=>analyze("Issued 01.12.2026; due 31.12.2026").dates.every(x=>x.kind.startsWith("Date reference")))(),true));
+test("Relative",()=>assert.equal((()=>analyze("Reply within 14 days.").review.length===1)(),true));
+test("Evidence line",()=>assert.equal((()=>analyze("Header\nSubmit by 2027-02-01").actions[0].line===2)(),true));
+test("Unsupported date",()=>assert.equal((()=>analyze("Deadline: next Tuesday").review.length===1)(),true));
+test("No action",()=>assert.equal((()=>analyze("Hello world").actions.length===0)(),true));
+test("Blank rejection",()=>assert.equal((()=>{try{analyze(" ");return false}catch{return true}})(),true));
+test("Oversize rejection",()=>assert.equal((()=>{try{analyze("x".repeat(100001));return false}catch{return true}})(),true));
+test("Date order rejection",()=>assert.equal((()=>{try{analyze("Text","bad");return false}catch{return true}})(),true));

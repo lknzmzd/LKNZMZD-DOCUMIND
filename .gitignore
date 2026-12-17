@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+data/
+private/
+uploads/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.docx
+*.log
