@@ -10,3 +10,6 @@ uploads/
 *.png
 *.docx
 *.log
+
+
+dist/

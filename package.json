@@ -1,13 +1,21 @@
 {
   "name": "lknzmzd-documind",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.mjs",
-    "test": "node --test"
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node server.mjs",
+    "test": "node --test tests/analyze.test.mjs tests/document.test.mjs",
+    "test:browser": "npm run build && node scripts/browser-test.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
   }
 }

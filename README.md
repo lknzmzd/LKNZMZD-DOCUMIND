@@ -1,28 +1,46 @@
-# LKNZMZD DOCUMIND — v0.1.0
+# LKNZMZD DOCUMIND — v0.2.0
 
-Local-first document-to-action assistant for official letters, bills, contracts and insurance correspondence. Designed initially for immigrants, international students and people who struggle with administrative language.
+A local-first document-to-action review tool for official letters, invoices, contracts and insurance correspondence. It identifies **candidates** and their source passages; it does not determine legal obligations.
 
-## Run locally
+## Start locally
 
-Install Node.js 22 or newer, then:
+Install Node.js 22.13+ (Node.js 24 LTS recommended), then:
 
 ```sh
+npm ci
 npm start
-````
+```
 
-Open http://127.0.0.1:8787 and select the synthetic example. No dependencies or API keys are needed. Run `npm test` for the regression suite.
+Open http://127.0.0.1:8787. The local server binds only to loopback and serves static assets. The browser reads the selected file and sends no document content to the server.
 
-## Implemented
+## What is new
 
-- Browser-local text paste and .txt import (100,000 characters).
-- English/German action and deadline cue extraction; ISO, dotted DMY and slash dates with explicit order.
-- Original source lines and review flags for ambiguous, invalid, relative and multiple dates.
-- Clear/reset, synthetic example and responsive interface. No cloud requests or application persistence.
+- Import text-based, multi-page PDF files via a pinned, self-hosted PDF.js worker, with page-local text extraction.
+- Navigate extracted pages and jump from each finding to its highlighted source line. Text preview is not a visual reproduction of the PDF.
+- Classification candidates (payment, insurance, employment, housing, administrative) include the triggering source passage.
+- Blank or scanned pages are flagged for manual review; encrypted, malformed, oversized and excessive-page documents are rejected.
+- Cancel or clear an import; document content and results live only in browser application memory.
+- Original paste/TXT support, German/English rules, date order controls, date ambiguity and relative-time review remain available.
+- Static build with local dependency assets and restrictive headers; no API keys or CDN dependency at runtime.
+
+Limits: PDF 10 MiB / 50 pages, TXT 400 KB / UTF-8, 100,000 extracted characters and 10,000 lines; PDF parsing deadline 30 seconds after the worker starts. Limits reduce resource abuse but cannot guarantee protection from all malicious files.
+
+## Verification
+
+```sh
+npm test
+npx playwright install chromium
+npm run test:browser
+```
+
+Browser tests create synthetic PDFs in memory and cover import, source navigation, blank pages, limits, data clearing, text input, responsive layout and absence of external requests/uploads. Set CHROMIUM_PATH to an installed compatible Chromium executable if needed.
+
+## Static deployment
+
+`npm run build` generates `dist/` containing the application, PDF.js assets and `_headers`. For a Cloudflare Pages **preview** later, connect this repository, select main, use build command `npm run build`, output directory `dist`, and Node.js 24. No server, API key or uploaded documents are needed for the static build. This repository does not provision a Cloudflare project or DNS. Verify the served security headers and test the deployed preview before using personal documents.
 
 ## Limitations
 
-This is a deterministic prototype, not an AI summarizer or legal adviser. It cannot reliably interpret obligations, negation, context across lines, named-month dates or relative deadline calculations. No PDF, image OCR, translation, accounts, response drafting or hosted service yet. Do not rely on absence of matches. Browser/OS behavior (extensions, screenshots, memory, clipboard) is outside the app's privacy controls. Never commit personal files. No production deployment until security and privacy reviews are complete.
+This remains a deterministic prototype. It cannot reliably interpret negation, context across lines/pages, named-month dates, relative deadlines or complex multi-column reading order. Scanned or image-only PDFs require OCR, which is not yet implemented. Some PDFs have incomplete or incorrect embedded text; compare results to the original. No translation, AI explanation, visual PDF rendering, authentication, accounts or persistence. Browser/OS behavior (extensions, screenshots, memory, clipboard) is outside the app's privacy controls. Never commit personal files.
 
-## Roadmap
-
-See [roadmap](docs/ROADMAP.md) and [security model](docs/SECURITY.md). Proposed deployment: docs.lknzmzd.com, after hardening and validation.
+See [roadmap](docs/ROADMAP.md) and [security model](docs/SECURITY.md).
