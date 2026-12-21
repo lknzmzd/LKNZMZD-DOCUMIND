@@ -1,4 +1,4 @@
-# LKNZMZD DOCUMIND — v0.2.0
+# LKNZMZD DOCUMIND — v0.2.1
 
 A local-first document-to-action review tool for official letters, invoices, contracts and insurance correspondence. It identifies **candidates** and their source passages; it does not determine legal obligations.
 
@@ -44,3 +44,7 @@ Browser tests create synthetic PDFs in memory and cover import, source navigatio
 This remains a deterministic prototype. It cannot reliably interpret negation, context across lines/pages, named-month dates, relative deadlines or complex multi-column reading order. Scanned or image-only PDFs require OCR, which is not yet implemented. Some PDFs have incomplete or incorrect embedded text; compare results to the original. No translation, AI explanation, visual PDF rendering, authentication, accounts or persistence. Browser/OS behavior (extensions, screenshots, memory, clipboard) is outside the app's privacy controls. Never commit personal files.
 
 See [roadmap](docs/ROADMAP.md) and [security model](docs/SECURITY.md).
+
+## v0.2.1 — manual transcription bridge
+
+JPG/PNG images can be opened locally (5 MiB maximum, signature checked), viewed, and manually transcribed into the page correction editor. PDF extracted text can also be corrected page by page. Corrections are in-memory only, preserve page provenance, and require explicit re-analysis. **This is not OCR**: automated scanned-document recognition and confidence scoring remain planned for v0.3.0. Image preview is not a security sandbox; use trusted files and keep browser patched.

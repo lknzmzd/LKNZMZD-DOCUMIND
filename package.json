@@ -1,12 +1,12 @@
 {
   "name": "lknzmzd-documind",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "npm run build && node server.mjs",
-    "test": "node --test tests/analyze.test.mjs tests/document.test.mjs",
+    "test": "node --test tests/analyze.test.mjs tests/document.test.mjs tests/image.test.mjs",
     "test:browser": "npm run build && node scripts/browser-test.mjs"
   },
   "engines": {
